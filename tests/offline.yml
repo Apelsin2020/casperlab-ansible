@@ -1,0 +1,86 @@
+---
+- name: Test changes against the local fixture
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Predict DNS creation
+      casperlab.cloud.dns_record: &record
+        domain_id: 42
+        type: A
+        subdomain: demo
+        content: 192.0.2.1
+      check_mode: true
+      register: prediction
+
+    - name: Create record
+      casperlab.cloud.dns_record: *record
+      register: create
+
+    - name: Repeat creation
+      casperlab.cloud.dns_record: *record
+      register: again
+
+    - name: Delete record
+      casperlab.cloud.dns_record:
+        <<: *record
+        state: absent
+      register: deletion
+
+    - name: Predict VM start
+      casperlab.cloud.vps_power: &power
+        vm_id: 1
+        state: started
+        confirm: true
+      check_mode: true
+      register: predicted_start
+
+    - name: Start VM
+      casperlab.cloud.vps_power: *power
+      register: started
+
+    - name: Repeat VM start
+      casperlab.cloud.vps_power: *power
+      register: repeated
+
+    - name: Disable auto renewal
+      casperlab.cloud.service_manage:
+        action: auto_renew
+        service_id: 7
+        confirm_id: 7
+        enabled: false
+      register: renewal
+
+    - name: Preview cancellation
+      casperlab.cloud.service_manage:
+        action: cancel
+        service_id: 7
+      check_mode: true
+      register: preview
+
+    - name: Cancel simulated service
+      casperlab.cloud.service_manage:
+        action: cancel
+        service_id: 7
+        confirm_id: 7
+      register: cancelled
+
+    - name: Delete simulated VM
+      casperlab.cloud.service_manage: &remove
+        action: delete_vm
+        vm_id: 3
+        confirm_id: 3
+      register: removed
+
+    - name: Repeat removal
+      casperlab.cloud.service_manage: *remove
+      register: repeated_removal
+
+    - name: Check idempotence and predictions
+      ansible.builtin.assert:
+        that:
+          - prediction.changed and create.changed and not again.changed
+          - deletion.changed
+          - renewal.changed and preview.refund == 10 and cancelled.changed
+          - removed.changed and not repeated_removal.changed
+          - predicted_start.changed and started.changed and not repeated.changed

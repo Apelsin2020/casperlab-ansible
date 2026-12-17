@@ -1,0 +1,11 @@
+dist/
+*.retry
+.env*
+__pycache__/
+*.pyc
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+.DS_Store

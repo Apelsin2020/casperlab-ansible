@@ -1,0 +1,28 @@
+---
+- name: Verify read operations without displaying customer data
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Check account
+      casperlab.cloud.account_info:
+      no_log: true
+
+    - name: Check services
+      casperlab.cloud.service_info:
+      no_log: true
+
+    - name: Check domains
+      casperlab.cloud.domain_info:
+      no_log: true
+
+    - name: Check VPS list
+      casperlab.cloud.vps_info:
+      register: servers
+      no_log: true
+
+    - name: Check first VM live status
+      casperlab.cloud.vps_live_info:
+        vm_id: "{{ servers['items'][0].id }}"
+      when: servers['items'] | length > 0
+      no_log: true

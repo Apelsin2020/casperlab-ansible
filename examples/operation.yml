@@ -1,0 +1,32 @@
+- hosts: localhost
+  gather_facts: false
+  connection: local
+  tasks:
+    - name: Validate snapshot parameters without sending a request
+      casperlab.cloud.cloud_operation:
+        operation: create_snapshot
+        params: {vm_id: 42, name: before}
+      check_mode: true
+
+    - name: Validate an additional disk without purchasing it
+      casperlab.cloud.cloud_operation:
+        operation: add_disk
+        params: {vm_id: 42, size_gb: 20}
+      check_mode: true
+
+    - name: Check a reinstall request locally
+      casperlab.cloud.cloud_operation:
+        operation: reinstall_vps
+        params:
+          vm_id: 42
+          iso_image_id: 2
+          ssh_keys: "replace-with-public-ssh-key"
+          confirm: true
+      check_mode: true
+      no_log: true
+
+    - name: Validate Git deployment locally
+      casperlab.cloud.cloud_operation:
+        operation: deploy_git
+        params: {service_id: 7, domain: example.org}
+      check_mode: true

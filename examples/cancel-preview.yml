@@ -1,0 +1,16 @@
+---
+- name: Preview cancellation only
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Check cancellation eligibility and refund
+      casperlab.cloud.service_manage:
+        action: cancel
+        service_id: "{{ target_service_id }}"
+      check_mode: true
+      register: preview
+
+    - name: Show estimate
+      ansible.builtin.debug:
+        msg: "{{ preview.refund | default('Already cancelled') }}"

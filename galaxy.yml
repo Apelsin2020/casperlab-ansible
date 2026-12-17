@@ -1,0 +1,19 @@
+namespace: casperlab
+name: cloud
+version: 1.0.0
+readme: README.md
+license: [MIT]
+repository: https://github.com/Apelsin2020/casperlab-ansible
+authors:
+  - CasperLab
+description: Manage CasperLab virtual servers and DNS records and discover cloud inventory.
+documentation: https://lk.casperlab.ru/docs/api
+tags: [cloud, infrastructure, dns, linux]
+build_ignore:
+  - dist
+  - .github
+  - .gitignore
+  - tests
+  - .env
+  - .env.*
+  - '*.retry'

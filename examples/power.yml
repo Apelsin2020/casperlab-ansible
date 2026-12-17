@@ -1,0 +1,11 @@
+---
+- name: Ensure the selected server is running
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Start the server only if stopped
+      casperlab.cloud.vps_power:
+        vm_id: "{{ target_vm_id }}"
+        state: started
+        confirm: "{{ allow_power | default(false) | bool }}"

@@ -1,0 +1,12 @@
+---
+- name: Manage one test DNS record
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Ensure the demo record exists
+      casperlab.cloud.dns_record:
+        domain_id: "{{ target_domain_id }}"
+        type: A
+        subdomain: ansible-demo
+        content: "{{ target_ipv4 }}"

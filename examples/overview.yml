@@ -1,0 +1,21 @@
+---
+- name: Inspect CasperLab resources
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: Read virtual servers
+      casperlab.cloud.vps_info:
+      register: servers
+
+    - name: Read services
+      casperlab.cloud.service_info:
+      register: services
+
+    - name: Read registered domains
+      casperlab.cloud.domain_info:
+      register: domains
+
+    - name: Show counts only
+      ansible.builtin.debug:
+        msg: "VPS {{ servers['items'] | length }}, services {{ services['items'] | length }}, domains {{ domains['items'] | length }}"
